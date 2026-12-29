@@ -4,6 +4,7 @@
   "package": "org.waste.of.time.fabric.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "LitematicaServuxMixin"
   ],
   "injectors": {
     "defaultRequire": 1

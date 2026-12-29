@@ -60,9 +60,6 @@ allprojects {
     repositories {
         maven("https://api.modrinth.com/maven")
         maven("https://jitpack.io")
-        maven("https://server.bbkr.space/artifactory/libs-release") {
-            name = "CottonMC"
-        }
         maven("https://maven.shedaniel.me/")
         maven("https://maven.terraformersmc.com/releases/")
     }

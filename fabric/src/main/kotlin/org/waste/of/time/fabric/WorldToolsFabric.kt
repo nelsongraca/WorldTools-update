@@ -22,6 +22,7 @@ import org.waste.of.time.manager.CaptureManager
 object WorldToolsFabric : ClientModInitializer {
     override fun onInitializeClient() {
         WorldTools.initialize()
+        ServuxSync.initialize()
 
         KeyMappingHelper.registerKeyMapping(WorldTools.CAPTURE_KEY)
         KeyMappingHelper.registerKeyMapping(WorldTools.CONFIG_KEY)
@@ -36,6 +37,7 @@ object WorldToolsFabric : ClientModInitializer {
             Events.onEntityUnload(entity)
         })
         ClientPlayConnectionEvents.JOIN.register(ClientPlayConnectionEvents.Join { _, _, _ ->
+            ServuxSync.reset()
             Events.onClientJoin()
         })
         ClientPlayConnectionEvents.DISCONNECT.register(ClientPlayConnectionEvents.Disconnect { _, _ ->
@@ -43,6 +45,7 @@ object WorldToolsFabric : ClientModInitializer {
         })
         ClientTickEvents.START_CLIENT_TICK.register(ClientTickEvents.StartTick {
             Events.onClientTickStart()
+            ServuxSync.tick()
         })
         ScreenEvents.AFTER_INIT.register(ScreenEvents.AfterInit { _, screen, _, _ ->
             ScreenEvents.remove(screen).register(ScreenEvents.Remove { screen ->

@@ -1,0 +1,23 @@
+name: Servux branch build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - servux-containers
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew :fabric:build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WorldTools-fabric
+          path: fabric/build/libs/*.jar
